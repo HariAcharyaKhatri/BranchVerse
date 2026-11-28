@@ -1,4 +1,4 @@
-import { HeroProfile, MoralAlignment } from '../../types/character';
+import { HeroProfile } from '../../types/character';
 import { WorldDefinition } from '../../types/world';
 import { StorySettings } from '../../types/story';
 

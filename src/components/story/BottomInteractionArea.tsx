@@ -55,26 +55,22 @@ export const BottomInteractionArea: React.FC<BottomInteractionAreaProps> = ({
 
   // Timer for generation feedback
   useEffect(() => {
-    let interval: ReturnType<typeof setInterval> | null = null;
-    if (isLoading) {
+    if (!isLoading) {
       setElapsedSeconds(0);
-      interval = setInterval(() => {
-        setElapsedSeconds(prev => prev + 1);
-      }, 1000);
-    } else {
-      setElapsedSeconds(0);
+      return;
     }
-    return () => {
-      if (interval) clearInterval(interval);
-    };
+    const interval = setInterval(() => {
+      setElapsedSeconds((prev) => prev + 1);
+    }, 1000);
+    return () => clearInterval(interval);
   }, [isLoading]);
 
   // Set default target NPC if available
   useEffect(() => {
-    if (knownNpcs.length > 0 && !targetNpc) {
-      setTargetNpc(knownNpcs[0]);
+    if (knownNpcs.length > 0) {
+      setTargetNpc((prev) => prev || knownNpcs[0]);
     }
-  }, [knownNpcs, targetNpc]);
+  }, [knownNpcs]);
 
   if (isGameOver) {
     return null;

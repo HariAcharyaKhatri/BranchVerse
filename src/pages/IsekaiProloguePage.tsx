@@ -30,7 +30,6 @@ import {
   Sparkles,
   ChevronRight,
   ChevronLeft,
-  ArrowRight,
   Send,
   RotateCcw,
   Compass,
@@ -38,10 +37,7 @@ import {
   Shield,
   Zap,
   Flame,
-  Globe,
   CheckCircle2,
-  HelpCircle,
-  Feather,
 } from 'lucide-react';
 
 interface IsekaiProloguePageProps {

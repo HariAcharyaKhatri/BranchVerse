@@ -24,8 +24,7 @@ import {
   CheckCircle2,
   AlertCircle,
   RefreshCw,
-  Bookmark,
-  Save
+  Bookmark
 } from 'lucide-react';
 
 interface CreateStoryWizardPageProps {
@@ -87,8 +86,8 @@ export const CreateStoryWizardPage: React.FC<CreateStoryWizardPageProps> = ({
 
   // Automatically update hero name when user profile loads, unless the user has manually edited it
   useEffect(() => {
-    if (user?.displayName?.trim() && !hasManuallyEditedName) {
-      setHeroName(user.displayName.trim());
+    if (user?.displayName?.trim()) {
+      setHeroName((prev) => (hasManuallyEditedName ? prev : user.displayName!.trim()));
     }
   }, [user?.displayName, hasManuallyEditedName]);
 

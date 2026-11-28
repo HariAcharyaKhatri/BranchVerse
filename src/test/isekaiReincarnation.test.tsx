@@ -9,7 +9,6 @@ import {
   FATE_WHEEL_CATEGORIES,
 } from '../features/reincarnation/fateWheelCatalogs';
 import {
-  createInitialProfile,
   createInitialReincarnationSession,
   extractNaturalPreferences,
   generateAngelDialogue,
@@ -17,9 +16,6 @@ import {
   spinAllUndecidedCategories,
   updateProfileFieldManually,
   buildReincarnationLaunchPackage,
-  loadReincarnationSession,
-  saveReincarnationSession,
-  clearReincarnationSession,
 } from '../features/reincarnation/reincarnationEngine';
 import { IsekaiReincarnationPage } from '../pages/IsekaiReincarnationPage';
 import { AuthProvider } from '../contexts/AuthContext';

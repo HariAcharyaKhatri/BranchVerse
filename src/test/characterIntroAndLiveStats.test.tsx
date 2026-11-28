@@ -3,7 +3,6 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { CharacterIntroductionCard } from '../components/story/CharacterIntroductionCard';
 import { CharacterSheetDrawer } from '../components/story/CharacterSheetDrawer';
-import { BottomInteractionArea } from '../components/story/BottomInteractionArea';
 import { NarrativeReader } from '../components/story/NarrativeReader';
 import { I18nProvider } from '../i18n';
 import { StoryDocument } from '../types/story';
@@ -365,7 +364,7 @@ describe('Character Introduction & Live Dynamic Status Panel', () => {
       const onSelectChoice = vi.fn();
       const onSubmitAction = vi.fn();
 
-      const { container } = render(
+      render(
         <I18nProvider>
           <NarrativeReader
             story={story}

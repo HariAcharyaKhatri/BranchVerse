@@ -21,7 +21,7 @@ export default async function handler(req: Request, res: Response) {
     const token = authHeader.split('Bearer ')[1]?.trim();
     const parts = token.split('.');
     if (parts.length === 3) {
-      const payload = JSON.parse(Buffer.from(parts[1], 'base64').toString('utf-8'));
+      const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf-8'));
       userId = payload.sub || payload.user_id || 'anonymous';
     }
   } catch {

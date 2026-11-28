@@ -48,7 +48,7 @@ export const StorySettingsPage: React.FC<StorySettingsPageProps> = ({
   launchError = null,
   onDismissError,
 }) => {
-  const { t, language: appLang } = useI18n();
+  const { t } = useI18n();
   const [title, setTitle] = useState(defaultTitle);
   const [tone, setTone] = useState<StorySettings['tone']>('Epic Fantasy');
   const [pacing, setPacing] = useState<StorySettings['pacing']>('Balanced Narrative');

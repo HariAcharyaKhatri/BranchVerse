@@ -5,9 +5,7 @@ import { NarrativeContextBuilder } from '../engine/narrative/NarrativeContextBui
 import { GeminiNarrativeProvider } from '../engine/providers/GeminiNarrativeProvider';
 import { LocalNarrativeProvider } from '../engine/providers/LocalNarrativeProvider';
 import { WorldFactStore } from '../engine/world/WorldFactStore';
-import { preferencesService } from '../features/preferences/preferencesService';
 import { geminiService } from '../../server/geminiService';
-import { StoryDocument } from '../types/story';
 
 describe('Story Language Persistence & Natural Hindi Narration', () => {
   beforeEach(() => {

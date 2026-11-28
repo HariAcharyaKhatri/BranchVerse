@@ -23,7 +23,6 @@ import { SettingsPage } from './pages/SettingsPage';
 import { LoginPage } from './pages/LoginPage';
 import { CreateStoryWizardPage } from './pages/CreateStoryWizardPage';
 import { RoleplaySetupPage } from './pages/RoleplaySetupPage';
-import { IsekaiProloguePage } from './pages/IsekaiProloguePage';
 import { IsekaiReincarnationPage } from './pages/IsekaiReincarnationPage';
 import { SoulArchitectPage } from './pages/SoulArchitectPage';
 
@@ -33,7 +32,6 @@ import { I18nProvider } from './i18n';
 
 // Navigation
 import { BottomNav } from './components/navigation/BottomNav';
-import { Sparkles } from 'lucide-react';
 
 // Branding & Cinematic Experiences
 import { SplashScreen, LoadingScreen } from './components/branding';

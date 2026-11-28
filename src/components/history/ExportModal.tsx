@@ -65,7 +65,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
     try {
       const text = await file.text();
       const count = await importStoriesFromJson(text);
-      setImportStatus(`Successfully imported ${count} story!`);
+      setImportStatus(`Successfully imported ${count} ${count === 1 ? 'story' : 'stories'}!`);
       if (onImportSuccess) onImportSuccess(count);
     } catch (err: any) {
       setImportStatus(`Import failed: ${err.message || 'Corrupted file'}`);

@@ -4,7 +4,6 @@ import { StoryState } from '../../types/story';
 import { BottomSheet } from '../ui/BottomSheet';
 import { ProgressBar } from '../ui/ProgressBar';
 import { Badge } from '../ui/Badge';
-import { TierBadge } from '../character/TierBadge';
 import { TierSelectorModal } from '../character/TierSelectorModal';
 import { getPowerTier, getTierProgress } from '../../features/character/tierSystem';
 import {
@@ -16,10 +15,7 @@ import {
   Coins,
   Award,
   Zap,
-  Briefcase,
-  Sparkles,
   Compass,
-  CheckCircle2,
   Trophy
 } from 'lucide-react';
 
@@ -51,7 +47,6 @@ export const CharacterSheetDrawer: React.FC<CharacterSheetDrawerProps> = ({
   const genreStr = (genres.length > 0 ? genres.join(' ') : 'Fantasy').toLowerCase();
   const isFantasy = /fantasy|magic|supernatural|myth|cultivation|wuxia/i.test(genreStr);
   const isBusiness = /business|commerce|trade|merchant|corporate/i.test(genreStr);
-  const isSciFi = /sci-fi|cyberpunk|space|future/i.test(genreStr);
 
   // Authoritative dynamic fields
   const currentLocation = state.currentLocation || hero.origin || 'Unknown Realm';

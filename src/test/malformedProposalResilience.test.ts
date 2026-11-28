@@ -1,16 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
   repairNarrativeProposal,
-  normalizeRiskLevel,
-  normalizeActionIntent,
 } from '../engine/narrative/NarrativeRepair';
 import { GeminiNarrativeProvider } from '../engine/providers/GeminiNarrativeProvider';
 import { StorySession } from '../engine/core/StorySession';
 import { StoryTransaction } from '../engine/core/StoryTransaction';
-import { StoryValidator } from '../engine/core/StoryValidator';
 import { EngineAuthoritativeState } from '../engine/types/engine.types';
-import { AiNarrativeError } from '../engine/errors/AiNarrativeError';
-import { StoryDocument } from '../types/story';
 
 function createMockAuthoritativeState(overrides?: Partial<EngineAuthoritativeState>): EngineAuthoritativeState {
   return {

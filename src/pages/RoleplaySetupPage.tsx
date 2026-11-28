@@ -37,7 +37,7 @@ export interface RoleplayScenario {
   openingPrompt: string;
 }
 
-export const PRESET_SCENARIOS: RoleplayScenario[] = [
+const PRESET_SCENARIOS: RoleplayScenario[] = [
   {
     id: 'forbidden_arcana',
     title: 'The Forbidden Arcana',
@@ -134,8 +134,8 @@ export const RoleplaySetupPage: React.FC<RoleplaySetupPageProps> = ({
 
   // Automatically update hero name when user profile loads, unless the user has manually edited it
   useEffect(() => {
-    if (user?.displayName?.trim() && !hasManuallyEditedName) {
-      setHeroName(user.displayName.trim());
+    if (user?.displayName?.trim()) {
+      setHeroName((prev) => (hasManuallyEditedName ? prev : user.displayName!.trim()));
     }
   }, [user?.displayName, hasManuallyEditedName]);
 

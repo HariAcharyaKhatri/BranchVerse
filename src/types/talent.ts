@@ -1,5 +1,5 @@
 import { PowerTierCode } from '../features/character/tierSystem';
-import { HeroProfile, CharacterAppearance, MoralAlignment, CharacterRelationship } from './character';
+import { HeroProfile } from './character';
 
 export type TalentCategory =
   | 'elemental'

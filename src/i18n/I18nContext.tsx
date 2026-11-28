@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useState, useEffect } from 'react';
 import { AppLanguage, TranslationDictionary } from './types';
 import { en } from './locales/en';
 import { hi } from './locales/hi';
@@ -22,7 +22,7 @@ export interface I18nContextType {
   t: TranslationDictionary;
 }
 
-const I18nContext = createContext<I18nContextType | undefined>(undefined);
+export const I18nContext = createContext<I18nContextType | undefined>(undefined);
 
 const STORAGE_KEY = 'bv_app_lang';
 
@@ -62,17 +62,4 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
       {children}
     </I18nContext.Provider>
   );
-};
-
-export const useI18n = (): I18nContextType => {
-  const context = useContext(I18nContext);
-  if (!context) {
-    // Graceful fallback if consumed outside provider
-    return {
-      language: 'en',
-      setLanguage: () => {},
-      t: en,
-    };
-  }
-  return context;
 };

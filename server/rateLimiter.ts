@@ -55,7 +55,11 @@ export class RateLimiter {
 
     // 4. Clean and Check User Requests per Minute (Max 3 RPM)
     const userMin = this.cleanWindow(this.userMinuteRequests.get(userId) || [], MINUTE_MS, now);
-    this.userMinuteRequests.set(userId, userMin);
+    if (userMin.length === 0) {
+      this.userMinuteRequests.delete(userId);
+    } else {
+      this.userMinuteRequests.set(userId, userMin);
+    }
     if (userMin.length >= CONFIG.LIMITS.MAX_USER_RPM) {
       const oldest = userMin[0];
       const waitMs = Math.max(1000, oldest + MINUTE_MS - now);
@@ -68,7 +72,11 @@ export class RateLimiter {
 
     // 5. Clean and Check User Requests per Day (Max 30 RPD)
     const userDay = this.cleanWindow(this.userDayRequests.get(userId) || [], DAY_MS, now);
-    this.userDayRequests.set(userId, userDay);
+    if (userDay.length === 0) {
+      this.userDayRequests.delete(userId);
+    } else {
+      this.userDayRequests.set(userId, userDay);
+    }
     if (userDay.length >= CONFIG.LIMITS.MAX_USER_RPD) {
       return {
         allowed: false,
@@ -113,6 +121,8 @@ export class RateLimiter {
     this.activeGlobalCount++;
     userMin.push(now);
     userDay.push(now);
+    this.userMinuteRequests.set(userId, userMin);
+    this.userDayRequests.set(userId, userDay);
     this.globalMinuteRequests.push(now);
     this.globalDayRequests.push(now);
 

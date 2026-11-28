@@ -32,7 +32,7 @@ export function authMiddleware(req: AuthenticatedRequest, res: Response, next: N
       return;
     }
 
-    const payloadRaw = Buffer.from(parts[1], 'base64').toString('utf-8');
+    const payloadRaw = Buffer.from(parts[1], 'base64url').toString('utf-8');
     const payload = JSON.parse(payloadRaw);
 
     const nowSeconds = Math.floor(Date.now() / 1000);

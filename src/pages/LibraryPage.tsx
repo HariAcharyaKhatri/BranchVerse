@@ -6,7 +6,7 @@ import { ExportModal } from '../components/history/ExportModal';
 import { ScreenHeader } from '../components/navigation/ScreenHeader';
 import { Modal } from '../components/ui/Modal';
 import { Button } from '../components/ui/Button';
-import { Search, Download, Plus, BookOpen, Info, Sparkles, Filter } from 'lucide-react';
+import { Search, Download, Plus, BookOpen, Info } from 'lucide-react';
 
 interface LibraryPageProps {
   onOpenStory: (storyId: string) => void;
@@ -28,10 +28,6 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
   const [renameTarget, setRenameTarget] = useState<{ id: string; title: string } | null>(null);
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
 
-  useEffect(() => {
-    loadStories();
-  }, []);
-
   const loadStories = async () => {
     try {
       const all = await storyRepository.listStories();
@@ -40,6 +36,10 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
       console.error('Failed to load library:', err);
     }
   };
+
+  useEffect(() => {
+    loadStories();
+  }, []);
 
   const handleArchive = async (storyId: string) => {
     const target = stories.find(s => s.id === storyId);

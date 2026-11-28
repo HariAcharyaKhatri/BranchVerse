@@ -1,4 +1,4 @@
-import { TalentCategory, CharacterTalent } from '../types/talent';
+import { TalentCategory } from '../types/talent';
 import { PowerTierCode } from '../features/character/tierSystem';
 
 export interface PowerDefinition {

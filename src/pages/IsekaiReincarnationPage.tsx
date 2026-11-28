@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { Button } from '../components/ui/Button';
-import { Badge } from '../components/ui/Badge';
+import { Modal } from '../components/ui/Modal';
 import { BrandEmblem } from '../components/branding/BrandEmblem';
 import {
   ReincarnationSession,
@@ -11,9 +11,7 @@ import {
 import {
   CANON_OPENING_SCENES,
   CANON_ANGEL,
-  FIXED_OPENING_CANON,
 } from '../features/reincarnation/reincarnationCanon';
-import { FATE_WHEEL_CATEGORIES } from '../features/reincarnation/fateWheelCatalogs';
 import {
   createInitialReincarnationSession,
   generateAngelDialogue,
@@ -29,7 +27,7 @@ import { FateWheelModal } from '../components/reincarnation/FateWheelModal';
 import { TierBadge } from '../components/character/TierBadge';
 import { TierSelectorModal } from '../components/character/TierSelectorModal';
 import { OptionDetailModal, OptionDetailData } from '../components/character/OptionDetailModal';
-import { ALL_POWER_TIERS, PowerTierCode, PowerTierInfo, calculateCombatEffectiveness } from '../features/character/tierSystem';
+import { PowerTierInfo, calculateCombatEffectiveness } from '../features/character/tierSystem';
 import {
   SPECIES_CATALOGUE,
   SOCIAL_BACKGROUNDS,
@@ -43,7 +41,7 @@ import {
 import { WORLD_CATALOG } from '../catalogs/worlds';
 import { characterPresetService } from '../features/character/characterPresetService';
 import { angelService } from '../features/character/angelService';
-import { CharacterTalent, TalentMasteryLevel, CharacterProfile } from '../types/talent';
+import { CharacterTalent, CharacterProfile } from '../types/talent';
 import { SequentialStepperHeader } from '../components/reincarnation/SequentialStepperHeader';
 import { SequentialStepFooter } from '../components/reincarnation/SequentialStepFooter';
 import {
@@ -54,25 +52,19 @@ import {
   Send,
   Dices,
   BookOpen,
-  Settings,
   User,
   LogIn,
   Check,
-  Trophy,
   Crown,
   Briefcase,
   Globe,
   Sliders,
   Shield,
   Search,
-  Filter,
   BookmarkPlus,
   Play,
-  Layers,
-  ArrowRight,
   Edit2,
   Info,
-  Eye,
 } from 'lucide-react';
 
 export interface IsekaiReincarnationPageProps {
@@ -161,14 +153,15 @@ export const IsekaiReincarnationPage: React.FC<IsekaiReincarnationPageProps> = (
 
   // Synchronize user display name if changed
   useEffect(() => {
-    if (user?.displayName && !session.userNameChosen) {
+    if (user?.displayName) {
       setSession((prev) => {
+        if (prev.userNameChosen) return prev;
         const next = { ...prev, userNameChosen: user.displayName || undefined };
         saveReincarnationSession(next);
         return next;
       });
     }
-  }, [user?.displayName, session.userNameChosen]);
+  }, [user?.displayName]);
 
   // Auto-scroll chat stream
   useEffect(() => {
@@ -2044,6 +2037,50 @@ export const IsekaiReincarnationPage: React.FC<IsekaiReincarnationPageProps> = (
           }
         }}
       />
+
+      {/* Restart Journey Confirmation Modal */}
+      {isResetConfirmOpen && (
+        <Modal
+          isOpen={isResetConfirmOpen}
+          onClose={() => setIsResetConfirmOpen(false)}
+          title="Restart Reincarnation Journey?"
+        >
+          <div className="space-y-4">
+            <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3">
+              <RotateCcw className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+              <div className="text-xs text-dark-muted space-y-1">
+                <p className="font-semibold text-white">
+                  Are you sure you wish to restart your reincarnation journey?
+                </p>
+                <p>
+                  This will clear your chosen soul identity, traits, and leylines communion, returning you to the opening scene.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-dark-border/40">
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => setIsResetConfirmOpen(false)}
+                className="text-xs text-dark-muted hover:text-white"
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                variant="danger"
+                size="sm"
+                onClick={handleResetSession}
+                className="text-xs bg-rose-600 hover:bg-rose-500 text-white font-bold"
+              >
+                Restart Journey
+              </Button>
+            </div>
+          </div>
+        </Modal>
+      )}
     </div>
   );
 };

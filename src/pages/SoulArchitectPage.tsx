@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { Button } from '../components/ui/Button';
 import { CharacterProfile, CharacterTalent, TalentMasteryLevel } from '../types/talent';
-import { PowerTierCode, PowerTierInfo } from '../features/character/tierSystem';
+import { PowerTierInfo } from '../features/character/tierSystem';
 import {
   createBlankCharacter,
   generateRandomCharacter,
@@ -25,23 +25,17 @@ import { CharacterProfilePreviewModal } from '../components/character/CharacterP
 import { AngelChatPane } from '../components/character/AngelChatPane';
 import {
   Sparkles,
-  BookOpen,
   Dices,
-  Layers,
   Eye,
   BookmarkPlus,
   Play,
-  RotateCcw,
   Plus,
   Trash2,
   Check,
   AlertTriangle,
   Crown,
-  Briefcase,
   User,
   Sliders,
-  Zap,
-  ArrowRight,
   ChevronLeft,
 } from 'lucide-react';
 
@@ -93,7 +87,7 @@ export const SoulArchitectPage: React.FC<SoulArchitectPageProps> = ({
   const [validationErrors, setValidationErrors] = useState<string[]>([]);
 
   // Angel Chat State
-  const [angelMessages, setAngelMessages] = useState<AngelConversationMessage[]>([
+  const [angelMessages, setAngelMessages] = useState<AngelConversationMessage[]>(() => [
     {
       id: 'msg_welcome',
       role: 'angel',

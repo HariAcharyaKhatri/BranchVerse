@@ -10,8 +10,6 @@ import { StorySession } from '../engine/core/StorySession';
 import { LocalNarrativeProvider } from '../engine/providers/LocalNarrativeProvider';
 import { ActionParser } from '../engine/actions/ActionParser';
 import { ActionResolver } from '../engine/actions/ActionResolver';
-import { ActionValidator } from '../engine/actions/ActionValidator';
-import { WorldFactStore } from '../engine/world/WorldFactStore';
 import { EngineAuthoritativeState } from '../engine/types/engine.types';
 
 function createMockEngineState(): EngineAuthoritativeState {
